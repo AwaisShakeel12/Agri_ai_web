@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        .chat-box { max-width: 500px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px; height: 400px; overflow-y: auto; }
+        .message { padding: 10px; margin: 5px; border-radius: 5px; }
+        .user { background: #d1e7fd; text-align: right; }
+        .ai { background: #f1f1f1; text-align: left; }
+        form { margin-top: 10px; }
+        input { padding: 8px; width: 70%; }
+        button { padding: 8px; }
+    </style>
+</head>
+<body>
+
+<div class="chat-box">
+    {% for msg in conversation %}
+        <div class="message {% if msg.sender == 'User' %}user{% else %}ai{% endif %}">
+            <strong>{{ msg.sender }}:</strong> {{ msg.message }}
+        </div>
+    {% endfor %}
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="user_msg" placeholder="Type a message..." required>
+    <button type="submit">Send</button>
+</form>
+
+</body>
+</html>

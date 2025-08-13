@@ -1,0 +1,12 @@
+Django
+python-dotenv
+google-generativeai
+langchain
+langchain-google-genai
+langchain-community
+langgraph
+langchain-core
+langchain-groq
+tavily-python
+pillow
+requests

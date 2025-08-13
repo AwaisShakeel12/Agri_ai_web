@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Weather Alerts - AgriCare AI{% endblock %}
+
+{% block extra_css %}
+<style>
+    .weather-container {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 1rem;
+    }
+    .weather-card {
+        background-color: white;
+        padding: 2rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    .weather-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+    .weather-stat {
+        padding: 1rem;
+        background-color: #f0fdf4;
+        border-radius: 0.5rem;
+        border: 1px solid #dcfce7;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="weather-container">
+    <div class="weather-card">
+        <h1 class="text-3xl font-bold text-green-700 mb-6">Weather Alerts</h1>
+        
+        <form method="POST" class="space-y-6">
+            {% csrf_token %}
+            <div>
+                <label for="id_city" class="block text-sm font-medium text-gray-700">Your City</label>
+                <input type="text" name="city" id="id_city" required
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-green-500 focus:border-green-500"
+                    placeholder="Enter city name"
+                    value="{{ city_name|default:'' }}">
+            </div>
+            
+            <button type="submit"
+                class="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition-colors duration-200">
+                Save City & Get Weather
+            </button>
+        </form>
+
+        {% if alert_message %}
+        <div class="mt-6 p-4 {% if 'rain' in alert_message.lower %}bg-blue-50 border-blue-200{% else %}bg-green-50 border-green-200{% endif %} rounded-lg border">
+            <p class="text-gray-700">{{ alert_message }}</p>
+        </div>
+        {% endif %}
+
+        {% if weather_info %}
+        <div class="weather-info">
+            <div class="weather-stat">
+                <h3 class="text-sm font-medium text-gray-500">Temperature</h3>
+                <p class="mt-1 text-2xl font-semibold text-gray-900">{{ weather_info.temperature }}°C</p>
+            </div>
+            <div class="weather-stat">
+                <h3 class="text-sm font-medium text-gray-500">Feels Like</h3>
+                <p class="mt-1 text-2xl font-semibold text-gray-900">{{ weather_info.feels_like }}°C</p>
+            </div>
+            <div class="weather-stat">
+                <h3 class="text-sm font-medium text-gray-500">Humidity</h3>
+                <p class="mt-1 text-2xl font-semibold text-gray-900">{{ weather_info.humidity }}%</p>
+            </div>
+            <div class="weather-stat">
+                <h3 class="text-sm font-medium text-gray-500">Condition</h3>
+                <p class="mt-1 text-xl font-semibold text-gray-900">{{ weather_info.description }}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
